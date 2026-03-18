@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIウェビナー一覧 | 人気ウェビナー特集</title>
+  <meta name="description" content="AI活用を検討している企業様に人気のウェビナーをご紹介。アーカイブ動画をご視聴いただけます。" />
+
+  <!-- OGP -->
+  <meta property="og:title" content="AIウェビナー一覧 | 人気ウェビナー特集" />
+  <meta property="og:description" content="AI活用を検討している企業様に人気のウェビナーをご紹介。アーカイブ動画をご視聴いただけます。" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'Helvetica Neue', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Noto Sans JP', sans-serif; margin: 0; }
+
+    /* ===== Animations ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-100%); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    .animate-card        { opacity: 0; animation: fadeInUp 0.55s ease-out forwards; }
+    .animate-banner-in   { animation: slideDown 0.4s ease-out both; }
+    .animate-hero-badge  { opacity: 0; animation: fadeInUp 0.5s ease-out 0.1s forwards; }
+    .animate-hero-title  { opacity: 0; animation: fadeInUp 0.5s ease-out 0.2s forwards; }
+    .animate-hero-sub    { opacity: 0; animation: fadeInUp 0.5s ease-out 0.35s forwards; }
+    .animate-hero-cta    { opacity: 0; animation: fadeInUp 0.5s ease-out 0.5s forwards; }
+    .animate-bounce-slow { animation: gentleBounce 2s ease-in-out infinite; }
+
+    .shimmer-overlay {
+      background-image: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.5) 50%, transparent 70%);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    /* Card hover */
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(14,165,233,0.15); }
+    .card-hover:hover .card-icon { transform: scale(1.1); }
+    .card-hover:hover .card-title { color: #0284c7; }
+    .card-icon { transition: transform 0.3s ease; }
+    .card-title { transition: color 0.2s ease; }
+
+    /* Button hover */
+    .btn-archive { transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+    .btn-archive:hover { background-color: #0284c7; box-shadow: 0 10px 25px -5px rgba(14,165,233,0.3); }
+
+    /* Banner link hover */
+    .banner-link:hover .banner-underline { text-decoration-color: white; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+
+  <!-- ========================================================
+       SURVEY BANNER — ページ最上部
+       ======================================================== -->
+  <div id="survey-banner" class="relative bg-gradient-to-r from-amber-400 via-orange-400 to-amber-400 animate-banner-in">
+    <!-- Shimmer -->
+    <div class="absolute inset-0 opacity-20 shimmer-overlay"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-3">
+      <a href="https://lsync.humanoid-inc.net/s/u6ezyax" target="_blank" rel="noopener noreferrer"
+         class="banner-link flex items-center gap-2 sm:gap-3 flex-1 min-w-0 group">
+        <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/25 backdrop-blur-sm">
+          <!-- ClipboardList icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>
+          </svg>
+        </span>
+        <span class="text-white text-xs sm:text-sm font-bold truncate">
+          📝 動画を視聴された方は<span class="hidden sm:inline">、こちらの</span><span class="banner-underline underline underline-offset-2 decoration-2 decoration-white/60" style="transition: text-decoration-color 0.2s">アンケートにご回答ください</span>
+        </span>
+        <!-- ExternalLink icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0">
+          <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        </svg>
+      </a>
+      <button onclick="document.getElementById('survey-banner').style.display='none'"
+              class="flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white/20 transition-colors" aria-label="バナーを閉じる">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+             stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       HERO
+       ======================================================== -->
+  <div class="relative overflow-hidden">
+    <!-- Background layers -->
+    <div class="absolute inset-0 bg-gradient-to-br from-sky-50 via-white to-blue-50"></div>
+    <div class="absolute inset-0 opacity-30"
+         style="background-image: radial-gradient(circle at 20% 50%, rgba(56,189,248,0.18) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(99,102,241,0.12) 0%, transparent 50%);">
+    </div>
+    <!-- Decorative dots -->
+    <div class="absolute top-8 right-12 w-48 h-48 opacity-10 hidden sm:block"
+         style="background-image: radial-gradient(circle, #0ea5e9 1.5px, transparent 1.5px); background-size: 18px 18px;">
+    </div>
+    <div class="absolute bottom-4 left-8 w-32 h-32 opacity-10 hidden sm:block"
+         style="background-image: radial-gradient(circle, #6366f1 1.5px, transparent 1.5px); background-size: 18px 18px;">
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 text-center">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 text-sky-700 text-xs font-semibold tracking-wide mb-6 animate-hero-badge">
+        <!-- Sparkles icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+          <path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>
+        </svg>
+        人気ウェビナー特集
+      </div>
+
+      <!-- Heading -->
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-gray-900 leading-tight animate-hero-title">
+        これまで特に人気の高い<br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-indigo-500">AIウェビナー</span>をご紹介します！
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="mt-5 text-sm sm:text-base text-gray-500 max-w-lg mx-auto leading-relaxed animate-hero-sub">
+        AI活用を検討している企業様に<br class="sm:hidden" />多くご参加いただいているウェビナーです。
+      </p>
+
+      <!-- CTA hint -->
+      <div class="mt-7 inline-flex items-center gap-2 text-sky-600 text-sm font-medium animate-hero-cta">
+        <span>気になるテーマがあれば、アーカイブ動画をご視聴いただけます</span>
+        <span class="text-lg">👇</span>
+      </div>
+
+      <div class="mt-3 flex justify-center animate-bounce-slow">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+             stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       WEBINAR CARDS
+       ======================================================== -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 -mt-2">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+
+      <!-- Card 1: AI活用ウェビナー -->
+      <div class="card-hover bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm flex flex-col animate-card" style="animation-delay: 0ms">
+        <div class="relative h-44 sm:h-48 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-sky-400 via-cyan-400 to-blue-400"></div>
+          <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 30% 70%, white 1px, transparent 1px), radial-gradient(circle at 70% 30%, white 1px, transparent 1px); background-size: 24px 24px;"></div>
+          <svg class="absolute bottom-0 left-0 right-0 text-white" viewBox="0 0 400 36" preserveAspectRatio="none" style="height: 28px; width: 100%;">
+            <path d="M0,18 C80,32 160,4 240,18 C320,32 360,10 400,18 L400,36 L0,36 Z" fill="currentColor"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="card-icon w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-lg shadow-black/5">
+              <span class="text-4xl leading-none">🎓</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col flex-1">
+          <div class="mb-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md border bg-sky-50 text-sky-700 border-sky-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>AI基礎
+            </span>
+          </div>
+          <h3 class="card-title text-base sm:text-lg font-bold text-gray-900 leading-snug mb-3">60分でわかる！AI活用ウェビナー</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4 flex-1">AIをビジネスでどう活用するのかを、基礎から分かりやすく解説しています。</p>
+          <!-- Password -->
+          <div class="flex items-center gap-2 mb-4 px-3 py-2 rounded-lg bg-gray-50 border border-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="text-xs text-gray-400">パスワード：</span>
+            <span class="text-xs font-bold text-gray-700 select-all">tsubame</span>
+          </div>
+          <a href="https://vimeo.com/1114174851" target="_blank" rel="noopener noreferrer"
+             class="btn-archive w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gray-900 text-white text-sm font-bold shadow-md shadow-gray-200/50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            アーカイブ動画を見る
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: ハチドリHR -->
+      <div class="card-hover bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm flex flex-col animate-card" style="animation-delay: 120ms">
+        <div class="relative h-44 sm:h-48 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-violet-400 via-purple-400 to-indigo-400"></div>
+          <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 30% 70%, white 1px, transparent 1px), radial-gradient(circle at 70% 30%, white 1px, transparent 1px); background-size: 24px 24px;"></div>
+          <svg class="absolute bottom-0 left-0 right-0 text-white" viewBox="0 0 400 36" preserveAspectRatio="none" style="height: 28px; width: 100%;">
+            <path d="M0,18 C80,32 160,4 240,18 C320,32 360,10 400,18 L400,36 L0,36 Z" fill="currentColor"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="card-icon w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-lg shadow-black/5">
+              <span class="text-4xl leading-none">🧑‍💼</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col flex-1">
+          <div class="mb-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md border bg-violet-50 text-violet-700 border-violet-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>採用DX
+            </span>
+          </div>
+          <h3 class="card-title text-base sm:text-lg font-bold text-gray-900 leading-snug mb-3">AI採用支援ツール「ハチドリHR」ウェビナー</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-4 flex-1">AIで求人作成・投稿を自動化する、採用DXの最新事例をご紹介します。</p>
+          <!-- Password -->
+          <div class="flex items-center gap-2 mb-4 px-3 py-2 rounded-lg bg-gray-50 border border-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="text-xs text-gray-400">パスワード：</span>
+            <span class="text-xs font-bold text-gray-700 select-all">hachidori</span>
+          </div>
+          <a href="https://vimeo.com/1143748931" target="_blank" rel="noopener noreferrer"
+             class="btn-archive w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gray-900 text-white text-sm font-bold shadow-md shadow-gray-200/50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            アーカイブ動画を見る
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: 店舗ビジネス -->
+      <div class="card-hover bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm flex flex-col animate-card" style="animation-delay: 240ms">
+        <div class="relative h-44 sm:h-48 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-emerald-400 via-teal-400 to-cyan-400"></div>
+          <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 30% 70%, white 1px, transparent 1px), radial-gradient(circle at 70% 30%, white 1px, transparent 1px); background-size: 24px 24px;"></div>
+          <svg class="absolute bottom-0 left-0 right-0 text-white" viewBox="0 0 400 36" preserveAspectRatio="none" style="height: 28px; width: 100%;">
+            <path d="M0,18 C80,32 160,4 240,18 C320,32 360,10 400,18 L400,36 L0,36 Z" fill="currentColor"/>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="card-icon w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-lg shadow-black/5">
+              <span class="text-4xl leading-none">🏪</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6 flex flex-col flex-1">
+          <div class="mb-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md border bg-emerald-50 text-emerald-700 border-emerald-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>店舗集客
+            </span>
+          </div>
+          <h3 class="card-title text-base sm:text-lg font-bold text-gray-900 leading-snug mb-3">店舗ビジネスAI自動化セミナー（MEO × LINE）</h3>
+          <p class="text-sm text-gray-400 leading-relaxed mb-6 flex-1">Googleマップ集客とLINEを活用した、店舗集客の自動化事例をご紹介します。</p>
+          <a href="https://vimeo.com/1165903089/c4f13d6427" target="_blank" rel="noopener noreferrer"
+             class="btn-archive w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gray-900 text-white text-sm font-bold shadow-md shadow-gray-200/50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            アーカイブ動画を見る
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer class="border-t border-gray-100 py-8">
+    <p class="text-center text-xs text-gray-300">© 2026 Your Company Inc. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
